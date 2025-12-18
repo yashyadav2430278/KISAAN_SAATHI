@@ -1,0 +1,827 @@
+/* ==========================================================================
+   1. Global & Foundational Styles
+   ========================================================================== */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: sans-serif;
+}
+
+/* ==========================================================================
+   2. Page Containers & Global Layout
+   ========================================================================== */
+
+/* This single rule centers ALL page containers */
+#splash-screen, #welcome-screen, #main-content, #more-options-page, #weather-page, #market-page, #about-page, #settings-page, #profile-page, #contact-page, #equipment-page, #pesticides-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: opacity 0.5s ease-out;
+}
+
+/* Set individual page backgrounds */
+#splash-screen, #welcome-screen { background-color: #0c140c; }
+#main-content, #more-options-page, #weather-page, #market-page, #about-page { background-color: #e8f5e9; }
+
+/* Set initial visibility for all pages except the first splash screen */
+#welcome-screen, #main-content, #more-options-page, #weather-page, #market-page, #about-page {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Helper classes for JS control */
+.hidden { display: none !important; }
+.visible { opacity: 1 !important; visibility: visible !important; }
+
+/* ==========================================================================
+   3. Splash & Welcome Screen Content
+   ========================================================================== */
+
+.splash-logo {
+    max-width: 250px;
+    width: 80%;
+    border-radius: 20px;
+    animation: fadeInScale 1.5s ease-out forwards;
+}
+
+.welcome-content {
+    text-align: center;
+    color: #fff;
+    max-width: 650px;
+    padding: 0 20px;
+}
+
+.welcome-content h1, 
+.welcome-content p, 
+#continue-btn {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.welcome-content h1 {
+    font-size: 3rem;
+    animation-delay: 0.5s;
+}
+
+.welcome-content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    animation-delay: 0.9s;
+}
+
+#continue-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    background-color: #90ee90;
+    color: #0c140c;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    animation-delay: 1.3s;
+}
+
+/* ==========================================================================
+   4. Main App Container & Components (Home Screen)
+   ========================================================================== */
+
+.app-container {
+    max-width: 400px;
+    width: 100%;
+    background: linear-gradient(180deg, #d4f0d4, #a0d8a0);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    color: #2e4a2e;
+}
+
+header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.menu-icon span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #2e4a2e;
+    margin: 5px;
+    border-radius: 3px;
+}
+
+.brand-identity {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.brand-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.brand-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.snapshot {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.snapshot-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.snapshot-item.alert {
+    background: #fffde0;
+}
+
+.greeting {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 50px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    margin: 0 10px;
+}
+
+.feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pill {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(46, 74, 46, 0.1);
+    color: #2e4a2e;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pill:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. More Options Page
+   ========================================================================== */
+
+.more-container {
+    max-width: 450px;
+    width: 90%;
+    background: linear-gradient(180deg, #d4f0d4, #a0d8a0);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: center;
+    color: #2e4a2e;
+}
+
+.more-container h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.option-card {
+    background: #ffffff;
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.option-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.option-card .icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.option-card p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2e4a2e;
+    margin: 0;
+}
+
+#back-to-home-btn {
+    margin-top: 30px;
+    padding: 10px 25px;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: #2e4a2e;
+    border: 1px solid rgba(46, 74, 46, 0.2);
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#back-to-home-btn:hover {
+    background-color: #fff;
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   6. Weather Forecast Page
+   ========================================================================== */
+
+.weather-container {
+    max-width: 400px;
+    width: 90%;
+    height: 90vh;
+    background: linear-gradient(180deg, #89CFF0, #B0E0E6);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    color: #003366;
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-shrink: 0;
+}
+
+.weather-content-scrollable {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+#back-from-weather-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #003366;
+}
+
+.location-info {
+    text-align: right;
+    flex-grow: 1;
+}
+
+.location-info h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.location-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.today-summary {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.weather-icon-large {
+    font-size: 5rem;
+}
+
+.temp-large {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin: -10px 0;
+}
+
+.condition {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.details {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.9rem;
+}
+
+.daily-forecast h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.day-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    border-bottom: 1px solid rgba(0, 51, 102, 0.1);
+}
+
+.day-row:last-child {
+    border-bottom: none;
+}
+
+.weather-icon-small {
+    font-size: 1.5rem;
+}
+
+.day-row p {
+    margin: 0;
+}
+
+/* ==========================================================================
+   7. About Us Page
+   ========================================================================== */
+
+.about-container {
+    max-width: 600px;
+    width: 90%;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px 40px;
+    color: #333;
+}
+
+.about-header {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+#back-from-about-btn {
+    background: #f0f0f0;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #555;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+#back-from-about-btn:hover {
+    background: #e0e0e0;
+}
+
+.about-content h1 {
+    font-size: 2rem;
+    color: #2e4a2e;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.about-content .intro-paragraph {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 40px;
+}
+
+.mission-vision h2 {
+    font-size: 1.5rem;
+    color: #2e4a2e;
+    border-bottom: 2px solid #90ee90;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+.mission-vision p {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   8. Reusable Card List Page Template
+   ========================================================================== */
+.card-action button {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.card-action button:hover {
+    background-color: #256a29;
+}
+.list-page-container {
+    max-width: 450px;
+    width: 90%;
+    height: 90vh;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-page-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.list-page-header h1 {
+    font-size: 1.8rem;
+    color: #2e4a2e;
+}
+
+.list-page-header button {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #2e4a2e;
+}
+
+.card-list {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    background: #f8fdf8;
+    border: 1px solid #e0f0e0;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-right: 15px;
+}
+
+.card-content {
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    margin: 0 0 5px 0;
+    color: #2e4a2e;
+}
+
+.card-content p {
+    margin: 0;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.card-price {
+    text-align: right;
+}
+
+.card-price p {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #333;
+}
+
+.card-price span {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.price-up span { color: #2e7d32; }
+.price-down span { color: #c62828; }
+.price-stable span { color: #555; }
+
+/* ==========================================================================
+   9. Slide-Out Menu
+   ========================================================================== */
+
+#menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+}
+
+#side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100%;
+    background-color: #f0f8f0;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 10001;
+    transition: transform 0.4s ease-in-out;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+body.menu-open #side-menu {
+    transform: translateX(-300px);
+}
+
+body.menu-open #menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+#close-menu-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: #2e4a2e;
+    cursor: pointer;
+}
+
+#side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 80px;
+}
+
+#side-menu li {
+    margin-bottom: 10px;
+}
+
+#side-menu a {
+    display: block;
+    padding: 15px;
+    color: #2e4a2e;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+#side-menu a:hover {
+    background-color: #d4f0d4;
+}
+
+/* ==========================================================================
+   10. Micro-interactions & Polish
+   ========================================================================== */
+
+.pill,
+.option-card,
+#continue-btn,
+#back-to-home-btn,
+#back-from-weather-btn,
+#back-from-about-btn,
+#back-from-market-btn {
+    transition: transform 0.1s ease;
+}
+
+.pill:active,
+.option-card:active,
+#continue-btn:active,
+#back-to-home-btn:active,
+#back-from-weather-btn:active,
+#back-from-about-btn:active,
+#back-from-market-btn:active {
+    transform: scale(0.96);
+}
+
+/* ==========================================================================
+   11. Responsive Adjustments
+   ========================================================================== */
+
+@media (min-width: 480px) {
+    .options-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 768px) {
+    .weather-container {
+        max-width: 550px;
+        padding: 40px;
+    }
+
+    .weather-icon-large {
+        font-size: 6rem;
+    }
+
+    .temp-large {
+        font-size: 5.5rem;
+    }
+
+    .condition {
+        font-size: 1.4rem;
+    }
+
+    .details {
+        font-size: 1rem;
+    }
+
+    .location-info h2 {
+        font-size: 1.4rem;
+    }
+
+    .day-row p {
+        font-size: 1rem;
+    }
+}
+
+/* ==========================================================================
+   12. Keyframe Animations
+   ========================================================================== */
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}/* ==========================================================================
+   12. Settings Page
+   ========================================================================== */
+
+.settings-container {
+    max-width: 480px;
+    width: 90%;
+    height: 90vh;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-content {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.setting-section h2 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    margin: 25px 0 10px 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.setting-section:first-child h2 { margin-top: 0; }
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5px;
+    font-size: 1.1rem;
+}
+.setting-row p { margin: 0; }
+
+.btn-link { background: none; border: none; color: #2e7d32; font-size: 1rem; cursor: pointer; font-weight: 600; }
+
+/* --- Toggle Switch CSS --- */
+.toggle-switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 28px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider { background-color: #2e7d32; }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* --- Segmented Control CSS --- */
+.segmented-control button {
+    background: #eee;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    color: #555;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+.segmented-control button:first-child { border-radius: 15px 0 0 15px; }
+.segmented-control button:last-child { border-radius: 0 15px 15px 0; }
+.segmented-control button.active { background-color: #2e7d32; color: white; } 13. Profile Page Specifics
+   ========================================================================== */
+.profile-details {
+    text-align: center;
+    padding: 10px 0 20px 0;
+    border-bottom: 1px solid #eee;
+}
+.profile-picture {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+.profile-details h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #2e4a2e;
+}
+.profile-details .profile-location {
+    margin: 5px 0 0 0;
+    color: #777;
+}
